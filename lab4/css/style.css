@@ -399,25 +399,36 @@ p {
 }
 
 
-.anim-scene {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--spacing-lg) 0;
+.beaver-img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    border: 5px solid #8b5a2b;
+    border-radius: 8px;
 }
 
-.anim-scene__img {
-    width: 320px;
-    max-width: 90%;
-    border: 5px solid var(--color-primary);
-    border-radius: 50%;
-    animation: float-sway 4s ease-in-out infinite, ripple 3s ease-out infinite;
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 var(--color-btn-glow);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(139, 90, 43, 0); /* Прозрачный край для эффекта "волны" */
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(139, 90, 43, 0);
+        transform: scale(1);
+    }
 }
 
-.anim-scene__hint {
-    text-align: center;
-    color: var(--color-text-muted);
-    font-style: italic;
-    margin-top: var(--spacing-sm);
+/* Ключевые кадры для покачивания стрелки */
+@keyframes bounce-arrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
 }
