@@ -421,3 +421,27 @@ p {
     font-style: italic;
     margin-top: var(--spacing-sm);
 }
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 var(--color-btn-glow);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(139, 90, 43, 0); /* Прозрачный край для эффекта "волны" */
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(139, 90, 43, 0);
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce-arrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
