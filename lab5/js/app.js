@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.textContent = 'Отправка…';
 
         try {
-            const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+            const response = await fetch('http://localhost:8000/beavers/form', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json;charset=utf-8' },
                 body: JSON.stringify(survey.toJSON())
@@ -190,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function closePopup() {
         if (popup) {
             popup.classList.remove('popup--visible');
-            // Возвращаем заголовок в исходное состояние (если была ошибка)
             const popupTitle = document.querySelector('.popup__title');
             if (popupTitle) {
                 popupTitle.textContent = 'Успешно отправлено!';
@@ -202,15 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (popupCloseBtn) {
         popupCloseBtn.addEventListener('click', closePopup);
     }
-
-    // Закрытие по клику на затемненный фон
     if (popup) {
         popup.addEventListener('click', (e) => {
             if (e.target === popup) closePopup();
         });
     }
 
-    // Закрытие по нажатию на Esc
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && popup && popup.classList.contains('popup--visible')) {
             closePopup();

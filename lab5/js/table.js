@@ -38,8 +38,10 @@ class BeaverDataLoader {
 
         this.tbody.innerHTML = items.slice(0, this.limit).map(item => `
             <tr class="table__row">
-                <td class="table__cell table__cell--left">${escapeHtml(item.title)}</td>
-                <td class="table__cell table__cell--left">${escapeHtml(item.body)}</td>
+                <td class="table__cell table__cell--left">${escapeHtml(item.species)}</td>
+                <td class="table__cell table__cell--left">${escapeHtml(item.area)}</td>
+                <td class="table__cell table__cell--left">${escapeHtml(item.mass)}</td>
+                <td class="table__cell table__cell--left">${escapeHtml(item.body_length)}</td>
             </tr>
         `).join('');
     }
@@ -131,8 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tbody) return;
 
     const loader = new BeaverDataLoader({
-        url:      'https://jsonplaceholder.typicode.com/posts?_limit=10',
-        interval: 5 * 60 * 1000,    // 5 минут
+        url:      'http://localhost:8000/beavers/table',
+        interval: 5 * 1000,
         tbodyId:  'beaver-table-body',
         statusId: 'table-status',
         timerId:  'table-timer',
